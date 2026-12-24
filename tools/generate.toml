@@ -7,7 +7,7 @@ prefix = "Silvery"
 [light]
 name = "Light"
 mode = "light"
-grey_var = "no"
+grey_var = false
 
 [light.pallete]
 base_color = "#ffffff"
@@ -25,7 +25,7 @@ window_text_color = "#080808"
 [grey-light]
 name = "GreyLight"
 mode = "light"
-grey_var = "yes"
+grey_var = true
 
 [grey-light.pallete]
 base_color = "#fafafa"
@@ -43,7 +43,7 @@ window_text_color = "#080808"
 [grey-dark]
 name = "GreyDark"
 mode = "dark"
-grey_var = "yes"
+grey_var = true
 
 [grey-dark.pallete]
 base_color = "#3a3a3a"
@@ -61,7 +61,7 @@ window_text_color = "#ffffff"
 [dark]
 name = "Dark"
 mode = "dark"
-grey_var = "no"
+grey_var = false
 
 [dark.pallete]
 base_color = "#1c1c1c"
