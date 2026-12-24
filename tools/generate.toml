@@ -9,7 +9,7 @@ name = "Light"
 mode = "light"
 grey_var = false
 
-[light.pallete]
+[light.palette]
 base_color = "#ffffff"
 highlight_color = "#dadada"
 highlighted_text_color = "#000000"
@@ -27,7 +27,7 @@ name = "GreyLight"
 mode = "light"
 grey_var = true
 
-[grey-light.pallete]
+[grey-light.palette]
 base_color = "#fafafa"
 highlight_color = "#c6c6c6"
 highlighted_text_color = "#000000"
@@ -45,7 +45,7 @@ name = "GreyDark"
 mode = "dark"
 grey_var = true
 
-[grey-dark.pallete]
+[grey-dark.palette]
 base_color = "#3a3a3a"
 highlight_color = "#262626"
 highlighted_text_color = "#ffffff"
@@ -63,7 +63,7 @@ name = "Dark"
 mode = "dark"
 grey_var = false
 
-[dark.pallete]
+[dark.palette]
 base_color = "#1c1c1c"
 highlight_color = "#444444"
 highlighted_text_color = "#ffffff"
