@@ -1,0 +1,76 @@
+# Silvery: единый источник истины для всех тем.
+# Генерация: python3 tools/generate.py   (Python >= 3.11, без зависимостей)
+# Проверка:  python3 tools/generate.py --check
+
+prefix = "Silvery"
+
+[light]
+name = "Light"
+mode = "light"
+grey_var = "no"
+
+[light.pallete]
+base_color = "#ffffff"
+highlight_color = "#dadada"
+highlighted_text_color = "#000000"
+link_color = "#35b9ab"
+link_visited_color = "#7777ff"
+text_color = "#1c1c1c"
+tooltip_base_color = "#000000"
+tooltip_text_color = "#e1e1e1"
+window_color = "#eeeeee"
+window_text_color = "#080808"
+
+
+[grey-light]
+name = "GreyLight"
+mode = "light"
+grey_var = "yes"
+
+[grey-light.pallete]
+base_color = "#fafafa"
+highlight_color = "#c6c6c6"
+highlighted_text_color = "#000000"
+link_color = "#35b9ab"
+link_visited_color = "#7777ff"
+text_color = "#080808"
+tooltip_base_color = "#000000"
+tooltip_text_color = "#e1e1e1"
+window_color = "#dadada"
+window_text_color = "#080808"
+
+
+[grey-dark]
+name = "GreyDark"
+mode = "dark"
+grey_var = "yes"
+
+[grey-dark.pallete]
+base_color = "#3a3a3a"
+highlight_color = "#262626"
+highlighted_text_color = "#ffffff"
+link_color = "#35b9ab"
+link_visited_color = "#7777ff"
+text_color = "#ffffff"
+tooltip_base_color = "#000000"
+tooltip_text_color = "#e1e1e1"
+window_color = "#303030"
+window_text_color = "#ffffff"
+
+
+[dark]
+name = "Dark"
+mode = "dark"
+grey_var = "no"
+
+[dark.pallete]
+base_color = "#1c1c1c"
+highlight_color = "#444444"
+highlighted_text_color = "#ffffff"
+link_color = "#008080"
+link_visited_color = "#800080"
+text_color = "#d0d0d0"
+tooltip_base_color = "#000000"
+tooltip_text_color = "#e1e1e1"
+window_color = "#121212"
+window_text_color = "#d0d0d0"
