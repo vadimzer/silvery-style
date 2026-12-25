@@ -139,9 +139,9 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="silvery",
         description="Switch LXQt and Openbox color themes (Silvery profiles).",
-        epilog="Order: light -> grey-light -> grey-dark -> dark. "
-               "--next/--prev wrap around.",
+        epilog="Order: light -> grey-light -> grey-dark -> dark.",
     )
+
     parser.add_argument(
         'theme',
         nargs='?',
@@ -185,11 +185,11 @@ def main(argv=None):
         else:
             i = ORDER.index(cur)
 
-            step = 1 if args.next else -1 
+            step = 1 if args.next else -1
             if args.next and i == len(ORDER) - 1:
-                step = -1
+                step = 0
             if args.prev and i == 0:
-                step = 1
+                step = 0
 
             target = ORDER[(i + step)]
     elif args.theme:
