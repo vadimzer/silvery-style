@@ -1,3 +1,5 @@
+# Сгенерировано tools/generate.py из generate.toml — не править вручную.
+
 # General
 border.width: 1
 window.client.padding.width: 0
@@ -11,94 +13,89 @@ padding.width: 3
 padding.height: 3
 
 
-# Active Window
-window.active.border.color: #868686
-window.active.title.separator.color: #cfcfcf
+# Active window
+window.active.border.color: #bababa
+window.active.title.separator.color: #bababa
 
-window.active.title.bg: Flat Gradient Vertical
-window.active.title.bg.color: #e4e4e4
-window.active.title.bg.colorTo: #cfcfcf
+window.active.title.bg: Flat Solid
+window.active.title.bg.color: #eeeeee
 
 window.active.label.bg: Parentrelative
-window.active.label.text.color: #676767
-window.active.label.text.font: shadow=y:shadowtint=-50:shadowoffset=1
+window.active.label.text.color: #080808
+window.active.label.text.font: shadow=y:shadowtint=0:shadowoffset=1
 
 
 # Active Window Buttons
 window.active.button.unpressed.bg: Parentrelative
-window.active.button.unpressed.image.color: #808080
+window.active.button.unpressed.image.color: #424242
 
 window.active.button.hover.bg: Parentrelative
-window.active.button.hover.image.color: #474747
+window.active.button.hover.image.color: #080808
 
 window.active.button.pressed.bg: Parentrelative
-window.active.button.pressed.image.color: #1CA8F1
+window.active.button.pressed.image.color: #dadada
 
 window.active.button.toggled.bg: Parentrelative
-window.active.button.toggled.image.color: #808080
+window.active.button.toggled.image.color: #424242
 
 window.active.button.toggled.hover.bg: Parentrelative
-window.active.button.toggled.hover.image.color: #474747
+window.active.button.toggled.hover.image.color: #080808
 
 window.active.button.disabled.bg: Parentrelative
-window.active.button.disabled.image.color: #C4C4C4
+window.active.button.disabled.image.color: #9e9e9e
 
 
 # Inactive Window
-window.inactive.border.color: #868686
-window.inactive.title.separator.color: #cfcfcf
+window.inactive.border.color: #bababa
+window.inactive.title.separator.color: #bababa
 
-window.inactive.title.bg: Flat Gradient Vertical
-window.inactive.title.bg.color: #e4e4e4
-window.inactive.title.bg.colorTo: #cfcfcf
+window.inactive.title.bg: Flat Solid
+window.inactive.title.bg.color: #eeeeee
 
 window.inactive.label.bg: Parentrelative
-window.inactive.label.text.color: #b2b2b2
-window.inactive.label.text.font: shadow=y:shadowtint=-50:shadowoffset=1
+window.inactive.label.text.color: #7b7b7b
+window.inactive.label.text.font: shadow=y:shadowtint=0:shadowoffset=1
 
 
 # Inactive Window Buttons
 window.inactive.button.unpressed.bg: Parentrelative
-window.inactive.button.unpressed.image.color: #c2c2c2
+window.inactive.button.unpressed.image.color: #7b7b7b
 
 window.inactive.button.hover.bg: Parentrelative
-window.inactive.button.hover.image.color: #c2c2c2
+window.inactive.button.hover.image.color: #424242
 
 window.inactive.button.toggled.bg: Flat Parentrelative
-window.inactive.button.toggled.image.color: #c2c2c2
+window.inactive.button.toggled.image.color: #7b7b7b
 
 window.inactive.button.disabled.bg: Parentrelative
-window.inactive.button.disabled.image.color: #b2b2b2
+window.inactive.button.disabled.image.color: #9e9e9e
 
-#window.inactive.button.pressed.bg: Parentrelative
-
+window.inactive.button.pressed.bg: Parentrelative
+window.inactive.button.pressed.image.color: #dadada
 
 
 # Menus
 menu.border.width: 1
-menu.border.color: #979797
-
-menu.items.font: shadow=y:shadowtint=0:shadowoffset=5
+menu.border.color: #c6c6c6
 
 menu.title.bg: Flat Solid
-menu.title.bg.color: #fcfcfc
-menu.title.text.color: #474747
+menu.title.bg.color: #ffffff
+menu.title.text.color: #1c1c1c
 menu.title.text.justify: Left
 
-menu.items.active.bg.border.color: #2871bd
-
 menu.items.bg: Flat Solid
-menu.items.bg.color: #fcfcfc
-menu.items.text.color: #424242
-menu.items.disabled.text.color: #c7c7c7
+menu.items.bg.color: #ffffff
+menu.items.text.color: #1c1c1c
+menu.items.disabled.text.color: #a4a4a4
 menu.items.active.padding.height: 20
 
 menu.items.active.bg: Flat Vertical Gradient Border
-menu.items.active.bg.color: #5eaaf9
-menu.items.active.bg.colorTo: #3a91e9
-menu.items.active.text.color: #ffffff
+menu.items.active.bg.color: #dadada
+menu.items.active.bg.colorTo: #b3b3b3
+menu.items.active.bg.border.color: #999999
+menu.items.active.text.color: #000000
 
-menu.items.active.disabled.text.color: #c7c7c7
+menu.items.active.disabled.text.color: #a4a4a4
 
 menu.separator.width: 1
 menu.separator.color: #e4e4e4
@@ -107,9 +104,9 @@ menu.separator.padding.height: 4
 menu.overlap.x: 2
 
 
-# OSD (Alt+Tab or Desktop Switching)
+# OSD (Alt+Tab, переключение рабочих столов)
 osd.border.width: 8
-osd.border.color:  #000000
+osd.border.color: #000000
 
 osd.bg: Flat Solid
 osd.bg.color: #000000
@@ -119,8 +116,8 @@ osd.label.text.font: shadow=n
 osd.inactive.label.text.font: shadow=n
 osd.active.label.text.color: #fafafa
 
+osd.hilight.bg: Flat Solid
+osd.hilight.bg.color: #dadada
+
 osd.unhilight.bg: Flat Solid
 osd.unhilight.bg.color: #585858
-
-osd.hilight.bg: Flat Solid
-osd.hilight.bg.color: #3a91e9
