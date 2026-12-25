@@ -139,7 +139,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="silvery",
         description="Switch LXQt and Openbox color themes (Silvery profiles).",
-        epilog="Order: light -> grey-light -> grey-dark -> dark.",
+        epilog="Order: light -> grey-light -> grey-dark -> dark. "
+            "--next/--prev stop at the ends.",
     )
 
     parser.add_argument(
