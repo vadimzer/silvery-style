@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""silvery — переключатель цветовых тем LXQt (профили Silvery).
+"""silvery — переключатель цветовых тем LXQt и Openbox (профили Silvery).
 
 Профили:  $XDG_DATA_HOME/lxqt/themes/<Silvery ...>/lxqt.conf
 Активный: $XDG_CONFIG_HOME/lxqt/lxqt.conf — перезаписывается на месте,
 чтобы QFileSystemWatcher в запущенных компонентах LXQt увидел изменение.
+Openbox:  имя темы в <theme><name> его rc.xml (в сессии LXQt — lxqt-rc.xml),
+затем openbox --reconfigure.
 """
 
 import argparse
 import configparser
 import os
+import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -60,6 +64,59 @@ def die(msg):
     sys.exit(1)
 
 
+def openbox_rc():
+    """Конфиг работающего Openbox: --config-file из cmdline, иначе стандартный."""
+    base = Path(os.environ.get("XDG_CONFIG_HOME") or str(Path.home() / ".config")) / "openbox"
+    for cmdline in Path("/proc").glob("[0-9]*/cmdline"):
+        try:
+            args = cmdline.read_bytes().split(b"\0")
+        except OSError:
+            continue
+        if not args or Path(os.fsdecode(args[0])).name != "openbox":
+            continue
+        for i, arg in enumerate(args[:-1]):
+            if arg == b"--config-file":
+                return Path(os.fsdecode(args[i + 1]))
+        return base / "rc.xml"          # запущен без --config-file
+    for name in ("lxqt-rc.xml", "rc.xml"):   # не запущен: порядок для сессии LXQt
+        if (base / name).is_file():
+            return base / name
+    return None
+
+
+def apply_openbox(full):
+    rc = openbox_rc()
+    if rc is None or not rc.is_file():
+        print("silvery: warning: конфиг Openbox не найден, пропускаю",
+              file=sys.stderr)
+        return
+    xml = rc.read_text(encoding="utf-8")
+    block = re.search(r"<theme>.*?</theme>", xml, re.DOTALL)
+    if block is None:
+        print(f"silvery: warning: нет секции <theme> в {rc}", file=sys.stderr)
+        return
+    new_block, n = re.subn(r"<name>.*?</name>",
+                           lambda m: f"<name>{full}</name>",
+                           block.group(0), count=1, flags=re.DOTALL)
+    if n == 0:
+        print(f"silvery: warning: нет <name> в секции <theme> файла {rc}",
+              file=sys.stderr)
+        return
+    if new_block == block.group(0):
+        return                          # уже эта тема
+    xml = xml[:block.start()] + new_block + xml[block.end():]
+    with open(rc, "w", encoding="utf-8") as f:   # truncate+write: inode сохраняется
+        f.write(xml)
+    try:
+        subprocess.run(["openbox", "--reconfigure"], check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    except FileNotFoundError:
+        print("silvery: warning: openbox не найден в PATH", file=sys.stderr)
+    except subprocess.CalledProcessError as e:
+        err = (e.stderr or b"").decode(errors="replace").strip()
+        print(f"silvery: warning: openbox --reconfigure: {err}", file=sys.stderr)
+
+
 def apply(short):
     src = profile_conf(short)
     if not src.is_file():
@@ -74,13 +131,14 @@ def apply(short):
     data = src.read_bytes()
     with open(dst, "wb") as f:   # truncate+write: inode сохраняется
         f.write(data)
+    apply_openbox(full)
     print(short)
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(
         prog="silvery",
-        description="Switch LXQt color themes (Silvery profiles).",
+        description="Switch LXQt and Openbox color themes (Silvery profiles).",
         epilog="Order: light -> grey-light -> grey-dark -> dark. "
                "--next/--prev wrap around.",
     )
