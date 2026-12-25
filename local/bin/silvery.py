@@ -180,7 +180,7 @@ def main(argv=None):
     if args.next or args.prev:
         cur = current_short()
         if cur is None:            # текущая тема не из профилей
-            target = ORDER[-1] if args.next else ORDER[1]
+            target = "grey-dark" if args.next else "grey-light"
             print(f"silvery: текущая тема не распознана, перехожу к {target}",
                   file=sys.stderr)
         else:
